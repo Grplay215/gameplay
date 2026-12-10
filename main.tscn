@@ -1,8 +1,92 @@
 [gd_scene format=3 uid="uid://32u5w3j6ifwo"]
 
-[ext_resource type="Script" uid="uid://c7usx8ls4djx5" path="res://node_3d.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://de0qxxl6onht8" path="res://assets/models/kenney_city-kit-suburban_20/Models/GLB format/building-type-a.glb" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cw7je63hubnab" path="res://assets/models/kenney_city-kit-suburban_20/Models/GLB format/fence.glb" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cb5dgom5os0bq" path="res://assets/models/kenney_city-kit-suburban_20/Models/GLB format/driveway-long.glb" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://b1taisio50rqa" path="res://assets/models/kenney_mini-characters/Models/GLB format/character-male-a.glb" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://c2il6tilipve8" path="res://Scripts/jogador.gd" id="4_lquwl"]
 
-[node name="Node3D" type="Node3D" unique_id=1491920866]
-script = ExtResource("1_ig7tw")
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1bvp3"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=341407396]
+[sub_resource type="Sky" id="Sky_lquwl"]
+sky_material = SubResource("ProceduralSkyMaterial_1bvp3")
+
+[sub_resource type="Environment" id="Environment_7mycd"]
+background_mode = 2
+sky = SubResource("Sky_lquwl")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_882g3"]
+size = Vector3(1.3243408, 0.8415222, 0.97164917)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_171bw"]
+size = Vector3(3.1306324, 0.12458819, 6.6415854)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_171bw"]
+radius = 0.16064453
+height = 0.33398438
+
+[node name="Principal" type="Node3D" unique_id=1491920866]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=257985703]
+environment = SubResource("Environment_7mycd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1966163123]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Cenario" type="Node3D" parent="." unique_id=591255586]
+
+[node name="Casa" type="StaticBody3D" parent="Cenario" unique_id=1656450577]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cenario/Casa" unique_id=1790835546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0040893555, 0.42271423, 0.07167053)
+shape = SubResource("BoxShape3D_882g3")
+
+[node name="building-type-a2" parent="Cenario/Casa" unique_id=2072696773 instance=ExtResource("1_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0062069893)
+
+[node name="Cerca" type="StaticBody3D" parent="Cenario" unique_id=1357023445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.99153185)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cenario/Cerca" unique_id=1479181305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0773273, 1.7348034, 0.013264)
+shape = SubResource("BoxShape3D_171bw")
+
+[node name="BoxContainer" type="BoxContainer" parent="Cenario/Cerca/CollisionShape3D" unique_id=848890995]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="fence2" parent="Cenario/Cerca" unique_id=980430460 instance=ExtResource("2_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41768205, 0, -0.050768852)
+
+[node name="fence3" parent="Cenario/Cerca" unique_id=1420714547 instance=ExtResource("2_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44541013, 0, -0.048300266)
+
+[node name="Chao" type="StaticBody3D" parent="Cenario" unique_id=976947822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40663946, -1.4738166)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cenario/Chao" unique_id=1192034806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010111809, 0.4084049, 0.039343357)
+shape = SubResource("BoxShape3D_171bw")
+
+[node name="BoxContainer" type="BoxContainer" parent="Cenario/Chao/CollisionShape3D" unique_id=710728574]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="driveway-long2" parent="Cenario/Chao" unique_id=1798507373 instance=ExtResource("3_lquwl")]
+transform = Transform3D(8.6, 0, 0, 0, 1, 0, 0, 0, 16.6, 0.00033569336, 0.40794292, 0.013263941)
+
+[node name="Jogador" type="CharacterBody3D" parent="." unique_id=1748427592]
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Jogador" unique_id=1138925417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15634869, -1.5509982)
+shape = SubResource("CapsuleShape3D_171bw")
+
+[node name="character-male-a2" parent="Jogador" unique_id=1684332181 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.39983296, 0, -0.011558673, 0, 0.39999998, 0, 0.011558673, 0, -0.39983296, 0, 0.011775792, -1.5716503)
+
+[node name="Camera3D" type="Camera3D" parent="Jogador" unique_id=562078933]
+transform = Transform3D(0.9946615, -0.041891497, 0.09430621, -0.0044318107, 0.89570713, 0.44462255, -0.10309664, -0.44266686, 0.89073974, 0.0031363964, 0.31408635, -1.340363)
